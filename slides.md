@@ -90,12 +90,15 @@ department(dept_name, building, budget)
 
 
 - We remove redundancy from the **dependent** entity
-  - `dept_name` is the primary key of department --- it uniquely identifies each department.
-  - In instructor, dept_name is not a key --- it’s just a foreign key (a reference to the department).
+  - `dept_name` is the primary key of department
+    - it uniquely identifies each department.
+  - In instructor, `dept_name` is not a key
+    - just a foreign key (a reference to the department).
 
+<br>
 
-Introduce relationship inst_dept(instructor_ID, dept_name) 
-connects every instructor to their department
+> Introduce relationship `inst_dept(instructor_ID, dept_name)`<br> 
+> connects every instructor to their department
 
 
 </div>
@@ -118,7 +121,7 @@ layout: center
 
 - An entity that can’t be uniquely identified by its own attributes alone.
   - It needs its owner’s key via an identifying relationship.
-  - Examples: Section (needs Course), OrderLine (needs Order), Apartment (needs Building).
+  - Examples: `Section` (needs `Course`), `OrderLine` (needs `Order`), `Apartment` (needs `Building`).
 - Typical modeling mistake:
   - Define the weak entity with a stand-alone key 
     - leads to collisions (e.g., “Section 1” for two different courses)
@@ -135,7 +138,7 @@ layout: center
 - Full identity = Owner’s PK + Partial key.
   - Mark the relationship identifying (total on the weak side, 1:N).
   - Put the owner’s key in the weak entity as both FK and part of its composite PK <br>
-Section key = `(course_id, sec_no, semester, year);` 
+Section key = `(course_id, sec_no, semester, year);` <br>
 `course_id` in Section is FK + PK component.
 
 </div>
@@ -157,6 +160,8 @@ layout: section
 
 - Suppose we start with a combination of  `instructor` and `department`,  `inst_dept`
 
+<br>
+
 <img src="/images/img2.png" class="w-120" />
 
 </div>
@@ -175,7 +180,7 @@ layout: section
 
 <br>
 
-> Good design should not have repeated information — should not allow for insert, delete, and update anomalies.
+> Good design should not have repeated information --- <br>should not allow for insert, delete, and update anomalies.
 
 </div>
 
@@ -186,8 +191,8 @@ layout: section
 
 <div class="p-5">
 
-- **Insert anomaly:**  occurs when you cannot insert data into a table without including unrelated or redundant information.
-- What if you want to add a new department, but currently no employee works in that department?
+- **Insert anomaly:**  occurs when you cannot insert data into a table <br>without including unrelated or redundant information.
+- What if you want to add a new department, but currently no employee <br>works in that department?
   - If `ID` is the primary key, it must have a non-null value.
 
 
@@ -201,7 +206,7 @@ layout: section
 
 <div class="p-5">
 
-- **Delete anomaly:**  occurs when deleting one piece of data accidentally removes other important information that should be kept.
+- **Delete anomaly:**  occurs when deleting one piece of data accidentally <br>removes other important information that should be kept.
 - What happens if we delete the last instructor in a department?
   - For example,  we lose department’s budget, etc.
 
@@ -215,7 +220,7 @@ layout: section
 
 <div class="p-5">
 
-- **Update anomaly:** occurs when the same piece of information is stored in multiple rows
+- **Update anomaly:** occurs when the same piece of information is <br>stored in multiple rows
   - updating it in one place but not all causes inconsistent data
 - What if the budget is updated for Physics for Einstein’s row, but not Gold?
   - We have 2 different  values for the Physics department’s budget.
@@ -233,7 +238,7 @@ layout: section
 - We say that $x$ determines $y$
 - Can also be expressed as $x → y$
 - Database Example: `(student_id, course_id)` $→$ `grade`
-- This means the combination of `student_id` and `course_id` functionally determines a unique grade
+- This means the combination of `student_id` and `course_id` <br>functionally determines a unique grade
 - You can't just use one or the other --- you need both to know the grade.
 
 
@@ -244,19 +249,41 @@ layout: section
 
 ## Relational Table Rule
 
+<div class="p-5">
 
-> In a well-designed relational table, every non-key column must depend only on the primary key — avoids redundancy and anomalies
+<br>
 
+In a well-designed relational table, every non-key column must depend only on the primary key --- <br>avoids redundancy and anomalies
+
+
+</div>
 
 ---
 
 ## Example
 
+<div class="p-5">
 
-student
+
+
+`student`
+
+
+|  |     |   |  | 
+| ---------- | ------- | ---------------- | ---------------- |
+| <small>`student_id`</small> | <small>`name`</small>    | <small>`dept_name`</small>  | <small>`tot_creds`</small> | 
+
+<br>
 
 
 `student_id` $→$ `(name, dept_name, tot_creds)`
+
+<br>
+
+If two rows have the same `student_id`, they must also have the same name, <br>`dept_name`, and `tot_creds` $→$ `student_id` uniquely determines those attributes
+
+
+</div>
 
 
 ---
